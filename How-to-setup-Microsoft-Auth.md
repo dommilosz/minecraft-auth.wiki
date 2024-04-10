@@ -6,7 +6,7 @@ Valid only [for 24 hours](https://learn.microsoft.com/en-us/azure/active-directo
 const MicrosoftAuth = minecraftAuth.MicrosoftAuth;
 
 let account = new minecraftAuth.MicrosoftAccount();
-MicrosoftAuth.setup({appID:"747bf062-ab9c-4690-842d-a77d18d4cf82"});
+MicrosoftAuth.setup({appID:"74c5dc2a-449c-4224-8fe5-ca83ac47f48c"});
 let code = await MicrosoftAuth.listenForCode();
 
 if(code !== undefined){
