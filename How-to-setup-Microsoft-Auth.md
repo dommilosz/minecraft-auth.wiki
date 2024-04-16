@@ -7,11 +7,14 @@ const MicrosoftAuth = minecraftAuth.MicrosoftAuth;
 
 let account = new minecraftAuth.MicrosoftAccount();
 MicrosoftAuth.setup({appID:"74c5dc2a-449c-4224-8fe5-ca83ac47f48c"});
-let code = await MicrosoftAuth.listenForCode();
+
+let pkce = MicrosoftAuth.generatePKCEPair();
+let code = await MicrosoftAuth.listenForCode({pkcePair:pkce});
 
 if(code !== undefined){
-   await account.authFlow(code);
+   await account.authFlow(code, pkce);
 }
+
 ```
 You need appID in order for it to work. You can use the provided one (only works with `http://localhost:8080/token` redirect url) or use your own one. In order to get it you need to:
 * Create azure application in App Registrations
